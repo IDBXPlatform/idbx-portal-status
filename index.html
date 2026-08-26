@@ -101,20 +101,23 @@ footer a{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:rgba(
 @media(min-width:640px){footer a{font-size:10px;}}
 footer a:hover{color:rgba(255,255,255,.8);}
 footer .dt{color:rgba(255,255,255,.15);font-size:10px;}
+
 html{-webkit-text-size-adjust:100%;}
-@media(min-width:640px) and (max-width:768px){.fw{height:525px;}}
-@media(min-width:769px) and (max-width:1024px){.fw{height:635px;}}
-@media(max-width:639px){.fw{height:415px;}}
+@media(max-width:1024px){
+.body{grid-template-columns:minmax(0,1fr);min-width:0;}
+.fw{min-width:0;height:auto;padding:16px 0;}
+.sc{transform:none;zoom:.72;}
+}
+@media(max-width:768px){.sc{zoom:.56;}}
+@media(max-width:640px){.sc{zoom:.50;}}
 @media(max-width:400px){
-.sc{transform:scale(.46);}
-.fw{height:350px;}
+.sc{zoom:.44;}
 .body{padding:8px 12px;}
 .am .sp{width:104px;height:104px;}
 .cp{margin-top:14px;}
 footer{height:auto;min-height:44px;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px;}
 footer .co,footer a{font-size:8px;}
 }
-
 </style>
 </head>
 <body>
