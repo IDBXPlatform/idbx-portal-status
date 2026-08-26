@@ -128,7 +128,7 @@ footer .dt{color:rgba(255,255,255,.15);font-size:10px;}
 </div>
 <div class="fr">
 <div class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity=".4" d="M17 9.5H7C6.45 9.5 6 9.95 6 10.5V20C6 21.1 6.9 22 8 22H16C17.1 22 18 21.1 18 20V10.5C18 9.95 17.55 9.5 17 9.5Z" fill="#FF4F4F"/><path d="M8.5 9.5V7.5C8.5 5.57 10.07 4 12 4C13.93 4 15.5 5.57 15.5 7.5V9.5H17V7.5C17 4.74 14.76 2.5 12 2.5C9.24 2.5 7 4.74 7 7.5V9.5H8.5Z" fill="#E02020"/><circle cx="12" cy="15" r="1.6" fill="#030303"/></svg></div>
-<input type="password" placeholder="Enter password" disabled autocomplete="off">
+<input type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" disabled autocomplete="off">
 <button type="button" class="ey" aria-label="Show password"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </div>
 </div>
@@ -167,7 +167,7 @@ function tick(){var now=new Date();els.forEach(function(el){var s;try{s=new Intl
 tick();
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){clearTimeout(window._ct);tick();}});
 var b=document.getElementById('cn'),n=document.getElementById('nt');
-b.addEventListener('click',function(e){e.preventDefault();n.textContent='Scheduled maintenance. Sign in is temporarily unavailable.';n.classList.add('on');clearTimeout(b._t);b._t=setTimeout(function(){n.classList.remove('on');},5000);});
+b.addEventListener('click',function(e){e.preventDefault();n.textContent='Pending go-live. Sign in is not yet available.';n.classList.add('on');clearTimeout(b._t);b._t=setTimeout(function(){n.classList.remove('on');},5000);});
 })();
 </script>
 </body>
