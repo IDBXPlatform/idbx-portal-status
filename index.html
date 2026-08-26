@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Login | IDBX</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--login:#030303;--access:#E02020;--bbx:#F8F9FA;--shadow-bbx:0 0 0 7px #ffffff08;--glow:0 0 29px 0 #ffffff1a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--login);}
+body{font-family:"Inter","Poppins",ui-sans-serif,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;}
+::selection{background:rgba(239,68,68,.3);}
+.shell{min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;}
+@media(min-width:1025px){.shell{height:100dvh;overflow:hidden;}body{overflow:hidden;}}
+.rail{flex-shrink:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;}
+@media(min-width:640px){.rail{height:56px;padding:0 32px;}}
+@media(min-width:1025px){.rail{padding:0 40px;}}
+.rl{display:flex;align-items:baseline;gap:12px;}
+.rl .a{font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.7);}
+@media(min-width:640px){.rl .a{font-size:12px;}}
+.rl .b{display:none;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.3);}
+@media(min-width:640px){.rl .b{display:inline;}}
+.cl{display:flex;align-items:center;gap:16px;}
+@media(min-width:640px){.cl{gap:28px;}}
+.ck{flex-direction:column;align-items:flex-end;line-height:1;display:none;}
+.ck.c0{display:flex;}
+@media(min-width:640px){.ck.c1{display:flex;}}
+@media(min-width:769px){.ck.c2,.ck.c3{display:flex;}}
+.ck .l{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.35);}
+@media(min-width:640px){.ck .l{font-size:10px;}}
+.ck .t{margin-top:4px;display:flex;font-size:12px;color:rgba(255,255,255,.85);}
+@media(min-width:640px){.ck .t{font-size:14px;}}
+.t span{display:inline-block;text-align:center;}
+.t .d{width:.62em;}.t .c{width:.28em;}
+.body{flex:1;min-height:0;width:100%;max-width:1500px;margin:0 auto;padding:8px 20px;display:grid;grid-template-columns:1fr;align-items:center;gap:8px;}
+@media(min-width:640px){.body{padding:8px 32px;}}
+@media(min-width:1025px){.body{padding:0 48px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;}}
+.fw{width:100%;display:flex;align-items:center;justify-content:center;height:385px;}
+@media(min-width:640px){.fw{height:490px;}}
+@media(min-width:769px){.fw{height:595px;}}
+@media(min-width:1025px){.fw{height:665px;}}
+@media(min-width:1280px){.fw{height:700px;}}
+.sc{flex-shrink:0;transform-origin:center;transform:scale(.55);}
+@media(min-width:640px){.sc{transform:scale(.7);}}
+@media(min-width:769px){.sc{transform:scale(.85);}}
+@media(min-width:1025px){.sc{transform:scale(.95);}}
+@media(min-width:1280px){.sc{transform:scale(1);}}
+form{width:602px;display:flex;flex-direction:column;position:relative;z-index:10;}
+.bb{display:flex;flex-direction:column;align-items:center;margin-bottom:80px;gap:33px;}
+.wm{font-family:"Poppins",sans-serif;font-weight:600;font-size:58px;line-height:64px;letter-spacing:-.01em;}
+.wm i{font-style:normal;color:#E02020;}
+.ac{font-size:14px;line-height:16px;font-weight:500;color:var(--access);font-family:"Space Grotesk",sans-serif;}
+.fs{display:flex;flex-direction:column;gap:36px;}
+.fr{position:relative;}
+.fr .ic{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;padding-left:40px;pointer-events:none;}
+.fr .ic svg{width:24px;height:24px;}
+.fr input{height:65px;width:100%;padding:20px 48px 20px 79px;border-radius:9999px;box-shadow:var(--shadow-bbx);border:1px solid rgba(255,255,255,.05);font-size:18px;line-height:28px;font-weight:500;color:#fff;background:transparent;font-family:inherit;outline:none;}
+.fr input::placeholder{color:#6b7280;font-size:18px;font-weight:400;}
+.fr input:disabled{cursor:not-allowed;}
+.ey{position:absolute;top:16px;right:0;margin-right:18px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:#6b7280;cursor:pointer;}
+.rm{display:flex;align-items:center;justify-content:space-between;padding-top:46px;}
+.rmL{display:flex;align-items:center;gap:12px;}
+.bx{width:22px;height:22px;border-radius:8px;border:1px solid rgba(255,255,255,.4);box-shadow:var(--glow);flex-shrink:0;}
+.rmL span{font-size:18px;line-height:13px;color:var(--bbx);opacity:.5;}
+.rp{position:relative;font-size:18px;line-height:28px;color:#fff;font-weight:500;padding-bottom:12px;text-decoration:none;}
+.rp::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55) 45%,rgba(255,255,255,0));}
+@property --ra{syntax:"<angle>";initial-value:0deg;inherits:false;}
+@keyframes sw{to{--ra:360deg;}}
+@keyframes br{0%,100%{box-shadow:0 0 22px -6px rgba(224,32,32,.30);}50%{box-shadow:0 0 34px -4px rgba(224,32,32,.52);}}
+.cn{width:100%;position:relative;height:66px;margin-top:116px;padding:24px 18px;display:flex;align-items:center;justify-content:center;border-radius:9999px;font-size:20px;font-weight:500;color:#fff;font-family:inherit;cursor:not-allowed;border:1px solid transparent;background:linear-gradient(#030303,#030303) padding-box,conic-gradient(from var(--ra) at 50% 50%,rgba(224,32,32,.06) 0deg,rgba(224,32,32,.10) 120deg,#e02020 180deg,#c92325 210deg,rgba(224,32,32,.10) 260deg,rgba(224,32,32,.06) 360deg) border-box;animation:sw 5s linear infinite,br 4s ease-in-out infinite;}
+@media(prefers-reduced-motion:reduce){.cn{animation:none;border-color:rgba(224,32,32,.55);background:#030303;}}
+.lg{font-size:12px;line-height:22px;margin-top:24px;color:var(--bbx);opacity:.65;}
+.nt{margin-top:18px;min-height:20px;font-size:13px;letter-spacing:.04em;color:var(--access);text-align:center;opacity:0;transition:opacity .35s;}
+.nt.on{opacity:1;}
+.ad{display:none;}
+@media(min-width:1025px){.ad{display:flex;align-items:center;justify-content:center;height:100%;}}
+.am{width:100%;padding-bottom:8px;}
+@media(min-width:1025px){.am{display:none;}}
+.sp{width:240px;height:240px;border-radius:50%;overflow:hidden;margin:0 auto;background:radial-gradient(circle at 50% 44%,#1e1e20,#0a0a0b 60%,#000);}
+@media(min-width:1280px){.sp{width:272px;height:272px;}}
+.am .sp{width:120px;height:120px;}
+.sp video{width:100%;height:100%;object-fit:cover;display:block;}
+.cp{margin-top:22px;text-align:center;}
+.cp .n{font-size:10px;text-transform:uppercase;letter-spacing:.24em;color:rgba(255,255,255,.35);}
+.cp .s{margin-top:8px;font-size:11px;color:rgba(255,255,255,.25);}
+footer{flex-shrink:0;height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px;}
+@media(min-width:640px){footer{height:48px;padding:0 32px;}}
+@media(min-width:1025px){footer{padding:0 40px;}}
+footer .co{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.3);white-space:nowrap;}
+@media(min-width:640px){footer .co{font-size:10px;}}
+footer .co i{display:none;font-style:normal;}
+@media(min-width:640px){footer .co i{display:inline;}}
+footer .lk{display:flex;align-items:center;gap:12px;}
+@media(min-width:640px){footer .lk{gap:20px;}}
+footer a{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.4);text-decoration:none;white-space:nowrap;}
+@media(min-width:640px){footer a{font-size:10px;}}
+footer a:hover{color:rgba(255,255,255,.8);}
+footer .dt{color:rgba(255,255,255,.15);font-size:10px;}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="rail">
+<div class="rl"><span class="a">IDBX</span><span class="b">Nexus access</span></div>
+<div class="cl">
+<div class="ck c0"><span class="l">London</span><span class="t" data-tz="Europe/London"></span></div>
+<div class="ck c1"><span class="l">New York</span><span class="t" data-tz="America/New_York"></span></div>
+<div class="ck c2"><span class="l">Frankfurt</span><span class="t" data-tz="Europe/Berlin"></span></div>
+<div class="ck c3"><span class="l">Tokyo</span><span class="t" data-tz="Asia/Tokyo"></span></div>
+</div>
+</header>
+<div class="body">
+<div class="fw"><div class="sc">
+<form onsubmit="return false;">
+<div class="bb">
+<div class="wm">IDB<i>X</i></div>
+<div class="ac">SQUARE ACCESS POINT</div>
+</div>
+<div class="fs">
+<div class="fr">
+<div class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity=".4" d="M12 12C14.76 12 17 9.76 17 7C17 4.24 14.76 2 12 2C9.24 2 7 4.24 7 7C7 9.76 9.24 12 12 12Z" fill="#E02020"/><path d="M12 14.5C6.99 14.5 2.91 17.86 2.91 22C2.91 22.28 3.13 22.5 3.41 22.5H20.59C20.87 22.5 21.09 22.28 21.09 22C21.09 17.86 17.01 14.5 12 14.5Z" fill="#FF4F4F"/></svg></div>
+<input type="text" placeholder="Enter Trader ID" disabled autocomplete="off">
+</div>
+<div class="fr">
+<div class="ic"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity=".4" d="M17 9.5H7C6.45 9.5 6 9.95 6 10.5V20C6 21.1 6.9 22 8 22H16C17.1 22 18 21.1 18 20V10.5C18 9.95 17.55 9.5 17 9.5Z" fill="#FF4F4F"/><path d="M8.5 9.5V7.5C8.5 5.57 10.07 4 12 4C13.93 4 15.5 5.57 15.5 7.5V9.5H17V7.5C17 4.74 14.76 2.5 12 2.5C9.24 2.5 7 4.74 7 7.5V9.5H8.5Z" fill="#E02020"/><circle cx="12" cy="15" r="1.6" fill="#030303"/></svg></div>
+<input type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" disabled autocomplete="off">
+<button type="button" class="ey" aria-label="Show password"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+</div>
+<div class="rm">
+<div class="rmL"><span class="bx"></span><span>Remember me</span></div>
+<a href="#" class="rp" onclick="return false;">Reset password</a>
+</div>
+<button type="submit" class="cn" id="cn">Connect to IDBX Nexus</button>
+<div class="nt" id="nt"></div>
+<p class="lg">By clicking &ldquo;Connect to IDBX NEXUS&rdquo; you acknowledge that you are an authorised user and agree to comply with IDBX Corporation user policy. Unauthorised access is a criminal offence. All activity is monitored.</p>
+</form>
+</div></div>
+<div class="ad"><div>
+<div class="sp"><video autoplay muted loop playsinline src="https://idbx.b-cdn.net/RUNKS-agentic-feature-pulse.mp4"></video></div>
+<div class="cp"><div class="n">AIDANN</div><div class="s">Pre-authentication. Responses are limited.</div></div>
+</div></div>
+<div class="am">
+<div class="sp"><video autoplay muted loop playsinline src="https://idbx.b-cdn.net/RUNKS-agentic-feature-pulse.mp4"></video></div>
+<div class="cp"><div class="n">AIDANN</div><div class="s">Pre-authentication. Responses are limited.</div></div>
+</div>
+</div>
+<footer>
+<span class="co">IDBX Corporation Ltd<i> &middot; No. 16186625</i></span>
+<div class="lk">
+<a href="mailto:onboarding@idbx.com?subject=IDBX%20Nexus%20access%20enquiry">Request access</a>
+<span class="dt">&middot;</span>
+<a href="mailto:platform@idbx.com?subject=Unable%20to%20sign%20in">Trouble signing in</a>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+var els=document.querySelectorAll('.t');
+function paint(el,s){var o='';for(var i=0;i<s.length;i++){o+='<span class="'+(s[i]===':'?'c':'d')+'">'+s[i]+'</span>';}el.innerHTML=o;}
+function tick(){var now=new Date();els.forEach(function(el){var s;try{s=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:el.dataset.tz}).format(now);}catch(e){s='--:--:--';}paint(el,s);});var d=new Date();window._ct=setTimeout(tick,1000-d.getMilliseconds()+15);}
+tick();
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){clearTimeout(window._ct);tick();}});
+var b=document.getElementById('cn'),n=document.getElementById('nt');
+b.addEventListener('click',function(e){e.preventDefault();n.textContent='Scheduled maintenance. Sign in is temporarily unavailable.';n.classList.add('on');clearTimeout(b._t);b._t=setTimeout(function(){n.classList.remove('on');},5000);});
+})();
+</script>
+</body>
+</html>
